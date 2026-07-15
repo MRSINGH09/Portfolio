@@ -30,7 +30,7 @@ export function ContactForm() {
 
     if (!serviceId || !templateId || !publicKey) {
       await new Promise((resolve) => setTimeout(resolve, 600));
-      setStatus("success");
+      setStatus("error");
       reset();
       return;
     }
@@ -50,32 +50,69 @@ export function ContactForm() {
         <label className="sr-only" htmlFor="name">
           Name
         </label>
-        <Input id="name" placeholder="Name" autoComplete="name" {...register("name")} />
-        {errors.name ? <p className="mt-2 text-sm text-rose-300">{errors.name.message}</p> : null}
+        <Input
+          id="name"
+          placeholder="Name"
+          autoComplete="name"
+          {...register("name")}
+        />
+        {errors.name ? (
+          <p className="mt-2 text-sm text-rose-300">{errors.name.message}</p>
+        ) : null}
       </div>
       <div>
         <label className="sr-only" htmlFor="email">
           Email
         </label>
-        <Input id="email" type="email" placeholder="Email" autoComplete="email" {...register("email")} />
-        {errors.email ? <p className="mt-2 text-sm text-rose-300">{errors.email.message}</p> : null}
+        <Input
+          id="email"
+          type="email"
+          placeholder="Email"
+          autoComplete="email"
+          {...register("email")}
+        />
+        {errors.email ? (
+          <p className="mt-2 text-sm text-rose-300">{errors.email.message}</p>
+        ) : null}
       </div>
       <div>
         <label className="sr-only" htmlFor="message">
           Message
         </label>
-        <Textarea id="message" placeholder="Tell me about the role, product, or project." {...register("message")} />
-        {errors.message ? <p className="mt-2 text-sm text-rose-300">{errors.message.message}</p> : null}
+        <Textarea
+          id="message"
+          placeholder="Tell me about the role, product, or project."
+          {...register("message")}
+        />
+        {errors.message ? (
+          <p className="mt-2 text-sm text-rose-300">{errors.message.message}</p>
+        ) : null}
       </div>
-      <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <Send className="size-4" />
+        )}
         Send Message
       </Button>
       <div aria-live="polite" className="min-h-6 text-sm">
         {status === "success" ? (
-          <p className="text-cyan-200">Message captured. Add EmailJS keys to send it live.</p>
+          <p className="text-cyan-200">
+            Your message has been sent successfully. We'll get back to you as
+            soon as possible.
+          </p>
         ) : null}
-        {status === "error" ? <p className="text-rose-300">Something failed. Try email directly for now.</p> : null}
+        {status === "error" ? (
+          <p className="text-rose-300">
+            Something failed. Try email directly for now.
+          </p>
+        ) : null}
       </div>
     </form>
   );
