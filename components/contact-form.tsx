@@ -104,8 +104,8 @@ export function ContactForm() {
       <div aria-live="polite" className="min-h-6 text-sm">
         {status === "success" ? (
           <p className="text-cyan-200">
-            Your message has been sent successfully. We'll get back to you as
-            soon as possible.
+            Your message has been sent successfully. We&apos;ll get back to you
+            as soon as possible.
           </p>
         ) : null}
         {status === "error" ? (
