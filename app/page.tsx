@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowUpRight, Download, ExternalLink, Mail } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { FloatingResumeCta } from "@/components/floating-resume-cta";
 import { LogoMarquee } from "@/components/logo-marquee";
@@ -15,6 +18,70 @@ import {
 } from "@/lib/data";
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState("about");
+  const isScrollLockedRef = useRef(false);
+  const scrollLockTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const sections = ["about", "projects", "skills", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    if (sections.length === 0) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection && !isScrollLockedRef.current) {
+          setActiveSection(visibleSection.target.id);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -45% 0px",
+        threshold: [0.2, 0.4, 0.6],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) => {
+    event.preventDefault();
+    setActiveSection(sectionId);
+    isScrollLockedRef.current = true;
+
+    if (scrollLockTimerRef.current) {
+      window.clearTimeout(scrollLockTimerRef.current);
+    }
+
+    scrollLockTimerRef.current = window.setTimeout(() => {
+      isScrollLockedRef.current = false;
+    }, 1200);
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const navItems = [
+    { label: "About", id: "about", activeSectionId: "about" },
+    { label: "Experience", id: "about", activeSectionId: null },
+    { label: "Projects", id: "projects", activeSectionId: "projects" },
+    { label: "Skills", id: "skills", activeSectionId: "skills" },
+    { label: "Contact", id: "contact", activeSectionId: "contact" },
+  ];
+
   return (
     <main id="main" className="relative overflow-hidden">
       <nav className="fixed left-1/2 top-5 z-40 hidden w-[min(860px,calc(100%-2rem))] -translate-x-1/2 items-center justify-between rounded-full border border-white/10 bg-[#0b1022]/75 px-6 py-3 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl md:flex">
@@ -31,18 +98,27 @@ export default function Home() {
         </a>
         <div className="mx-5 h-6 w-px bg-white/10" />
         <div className="flex flex-1 items-center justify-center gap-1 text-base text-slate-400">
-          {["About", "Experience", "Projects", "Skills", "Contact"].map(
-            (item) => (
+          {navItems.map((item) => {
+            const isActive = item.activeSectionId
+              ? activeSection === item.activeSectionId
+              : false;
+
+            return (
               <a
-                key={item}
-                href={`#${item === "Experience" ? "about" : item.toLowerCase()}`}
-                className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white"
-                aria-current={item === "Experience" ? "page" : undefined}
+                key={item.label}
+                href={`#${item.id}`}
+                onClick={(event) => handleNavClick(event, item.id)}
+                className={`rounded-full px-4 py-2 transition ${
+                  isActive
+                    ? "bg-white/15 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.12)]"
+                    : "hover:bg-white/10 hover:text-white"
+                }`}
+                aria-current={isActive ? "page" : undefined}
               >
-                {item}
+                {item.label}
               </a>
-            ),
-          )}
+            );
+          })}
         </div>
         <a
           href="#contact"
