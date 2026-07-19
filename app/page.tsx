@@ -191,6 +191,7 @@ export default function Home() {
                   href={social.href}
                   aria-label={social.label}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="grid size-11 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-slate-300 transition hover:-translate-y-1 hover:border-cyan-300/50 hover:text-white hover:shadow-blue-glow"
                 >
                   <Icon className="size-5" />
