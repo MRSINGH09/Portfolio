@@ -19,10 +19,9 @@ import {
 } from "lucide-react";
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com/", icon: Linkedin },
-  { label: "Email", href: "mailto:abhishek@example.com", icon: Mail },
-  { label: "Portfolio", href: "#projects", icon: Globe2 },
+  { label: "GitHub", href: "https://github.com/MRSINGH09", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-singh-199ba6190/", icon: Linkedin },
+  { label: "Email", href: "abhisheksingh3586@gmail.com", icon: Mail },
 ];
 
 export const stats = [
@@ -33,16 +32,16 @@ export const stats = [
 
 export const experiences = [
   {
-    role: "Software Developer",
-    company: "Modern Web Products",
-    period: "2024 - Present",
+    role: "Associate Software Engineer",
+    company: "Analyttica Datalab",
+    period: "March 2025 - Present",
     detail:
       "Building responsive product interfaces, API-led features, and developer-focused workflows with React, Next.js, TypeScript, and Node.js.",
   },
   {
-    role: "Full-Stack Builder",
-    company: "Independent Projects",
-    period: "2023 - 2024",
+    role: "Full-Stack Developer",
+    company: "Mountblue Technologies",
+    period: "Nov 2024 - Feb 2025",
     detail:
       "Shipped portfolio-grade apps with authentication, dashboards, real-time flows, database modeling, and polished UI systems.",
   },
